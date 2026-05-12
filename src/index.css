@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --bg-color: #0b0d14;
+  --accent-cyan: #00f2ff;
+  --bezier: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* === COMPORTAMIENTO DE SCROLL Y NAVBAR FIJO === */
+html {
+  scroll-behavior: smooth;
+}
+
+section, main {
+  /* Evita que el navbar fijo tape el contenido al hacer click en un enlace */
+  scroll-margin-top: 100px; 
+}
+
+/* === EFECTO SUBRAYADO MENÚ === */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent-cyan);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active-link::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: white;
+}
+
+/* === KEYFRAMES PROFESIONALES === */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes revealDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* === ANIMACIONES AL SCROLL (INTERSECTION OBSERVER) === */
+/* 1. Ocultamos los elementos por defecto */
+.anim-down, .anim-up, .anim-right, .anim-zoom { 
+  opacity: 0; 
+}
+
+/* 2. Disparamos la animación SOLO cuando tienen la clase is-visible */
+.anim-down.is-visible { animation: revealDown 1s var(--bezier) forwards; }
+.anim-up.is-visible { animation: revealUp 1s var(--bezier) forwards; }
+.anim-right.is-visible { animation: revealRight 1s var(--bezier) forwards; }
+.anim-zoom.is-visible { animation: zoomIn 1.2s var(--bezier) forwards; }
+
+.float-hero { animation: float 6s ease-in-out infinite; }
+
+/* Delays Escalonados */
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1s; }
+.delay-6 { animation-delay: 1.2s; }
+
+/* Iconos Sociales */
+.social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 242, 255, 0.2);
+  color: white;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.social-icon:hover {
+  background: var(--accent-cyan);
+  color: black;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 242, 255, 0.3);
+  border-color: var(--accent-cyan);
+}
+
+/* Tarjetas */
+.feature-card {
+  background-color: #161b22;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  border-color: rgba(0, 242, 255, 0.3);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.icon-box {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  color: var(--accent-cyan);
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+.feature-card:hover .icon-box {
+  background-color: rgba(0, 242, 255, 0.1);
+  border-color: rgba(0, 242, 255, 0.4);
+}
+
+/* Efecto barras de progreso */
+.progress-bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Órbitas */
+.orbit-outer { animation: spin 40s linear infinite; }
+.orbit-inner { animation: spin 25s linear reverse infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.icon-static { animation: spin 40s linear reverse infinite; }
+.icon-static-inner { animation: spin 25s linear infinite; }
