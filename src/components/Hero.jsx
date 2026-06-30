@@ -66,7 +66,7 @@ export const Hero = () => {
         <div className="pt-6 anim-up delay-5">
           {/* Botón de CV actualizado a enlace */}
           <a 
-            href="https://drive.google.com/uc?export=download&id=1k1_kbmHELbzsVwpxwOnFl5KrgHqug06q" 
+            href="https://drive.google.com/uc?export=download&id=1h2Vf83BG7yPj6nEFL2TqyUhygovShRj9" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-block bg-cyan-500 hover:bg-cyan-400 text-black px-10 py-4 rounded-full font-bold text-lg transition-all shadow-[0_0_20px_rgba(0,242,255,0.4)] hover:scale-105 active:scale-95"
