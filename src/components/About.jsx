@@ -2,7 +2,7 @@ import { FeatureCard } from './ui/FeatureCard';
 import { HudIcon } from './ui/HudIcon';
 import { SectionHeader, CurvedHighlight } from './ui/SectionHeader';
 import { scrollToSection } from '../utils/scrollToSection';
-import HeroImage from '../assets/hero-image.png';
+import HeroImage from '../assets/hero-image.webp';
 
 const highlights = [
   {
@@ -104,6 +104,8 @@ export const About = () => {
                         <img
                           src={HeroImage}
                           alt="Jesús Navarrete Martínez"
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-top scale-105"
                         />
                       </div>

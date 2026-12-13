@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import logoJn from '../assets/logo-jn.webp';
 
 const welcomeTechIcons = [
   {
@@ -211,6 +212,8 @@ export const SplashScreen = ({ onComplete }) => {
   }, [onComplete]);
 
   useEffect(() => {
+    const preloadLogo = new Image();
+    preloadLogo.src = logoJn;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
@@ -367,8 +370,9 @@ export const SplashScreen = ({ onComplete }) => {
             >
               <div className="splash-brand-enter flex items-center gap-4 select-none text-left">
                 <img
-                  src="/favicon.svg"
+                  src={logoJn}
                   alt="Logo JN"
+                  decoding="sync"
                   className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 drop-shadow-[0_0_24px_rgba(56,189,248,0.45)]"
                 />
                 <div className="leading-tight">

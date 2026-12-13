@@ -1,6 +1,6 @@
 import { useTypewriter } from '../hooks/useTypewriter';
 import { scrollToSection } from '../utils/scrollToSection';
-import HeroImage from '../assets/hero-image.png'; // Asegúrate de tener tu imagen aquí
+import HeroImage from '../assets/hero-image.webp';
 
 // Arreglo de tecnologías para la órbita externa (16 elementos)
 const outerIcons = [
@@ -184,6 +184,8 @@ export const Hero = ({ isReady = true }) => {
             <img 
               src={HeroImage} 
               alt="Jesús Navarrete" 
+              decoding="async"
+              fetchPriority="high"
               className="w-[85%] h-auto object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.9)] relative translate-y-6" 
             />
           </div>

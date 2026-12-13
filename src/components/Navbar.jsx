@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { scrollToSection } from '../utils/scrollToSection';
+import logoJn from '../assets/logo-jn.webp';
 
 const NAV_LINKS = [
   { id: 'inicio', label: 'Inicio' },
@@ -88,8 +89,9 @@ export const Navbar = ({
           }}
         >
           <img
-            src="/favicon.svg"
+            src={logoJn}
             alt="Logo JN"
+            decoding="async"
             className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 drop-shadow-[0_0_12px_rgba(56,189,248,0.3)]"
           />
           <div className="leading-tight">

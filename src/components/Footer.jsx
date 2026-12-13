@@ -1,4 +1,5 @@
 import { scrollToSection } from '../utils/scrollToSection';
+import logoJn from '../assets/logo-jn.webp';
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -15,8 +16,10 @@ export const Footer = () => {
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="/favicon.svg"
+                  src={logoJn}
                   alt="Logo JN"
+                  loading="lazy"
+                  decoding="async"
                   className="w-10 h-10 shrink-0 drop-shadow-[0_0_12px_rgba(56,189,248,0.3)]"
                 />
                 <div className="leading-tight">
