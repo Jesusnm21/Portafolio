@@ -42,6 +42,9 @@ export const Footer = () => {
             </p>
 
             <div className="flex items-center gap-3 pt-1">
+              <a href="https://www.linkedin.com/in/jesus-navarrete-martinez/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
+                <i className="fa-brands fa-linkedin-in"></i>
+              </a>
               <a href="https://github.com/Jesusnm21" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub">
                 <i className="fa-brands fa-github"></i>
               </a>

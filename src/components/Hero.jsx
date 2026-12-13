@@ -77,6 +77,7 @@ export const Hero = ({ isReady = true }) => {
           </p>
           
           <div className="flex space-x-3.5 pt-2 anim-up delay-4">
+            <a href="https://www.linkedin.com/in/jesus-navarrete-martinez/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn"><i className="fa-brands fa-linkedin-in"></i></a>
             <a href="https://github.com/Jesusnm21" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub"><i className="fab fa-github"></i></a>
             <a href="https://www.facebook.com/share/1WHfGexh4X/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
             <a href="https://www.instagram.com/jesusnavarrete749?igsh=MXcycmgzaHE2eTY1Zg==" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
